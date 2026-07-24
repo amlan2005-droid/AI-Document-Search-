@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: ai-document-backend
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./uploads:/app/uploads
+      - ./vector_store:/app/vector_store
+
+    env_file:
+      - .env
+
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./app/frontend
+
+    container_name: ai-document-frontend
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./app/frontend:/app
+      - /app/node_modules
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
